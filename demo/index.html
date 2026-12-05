@@ -9,18 +9,25 @@
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #1a1a1a; }
-  header { padding: 10px 16px; background: #0b5394; color: #fff; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
-  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header { padding: 10px 16px; background: #0b5394; color: #fff; }
+  header h1 { font-size: 17px; margin: 0 0 2px; font-weight: 600; }
   header .sub { font-size: 12.5px; opacity: .85; }
   header a { color: #cfe3f7; }
-  main { display: flex; flex-wrap: wrap; }
-  #map { flex: 1 1 420px; height: calc(100vh - 150px); min-height: 340px; background: #dfe9f2; }
-  #panel { flex: 0 1 360px; width: 360px; max-width: 100%; padding: 14px 16px; overflow-y: auto; }
+  /* Mobile first: map on top (about half the visible height), panel below. */
+  main { display: block; }
+  #map { width: 100%; height: 52vh; height: 52dvh; min-height: 260px; background: #dfe9f2; }
+  #panel { padding: 14px 16px 20px; }
+  /* Desktop: side by side, map fills the height under the header. */
+  @media (min-width: 900px) {
+    main { display: flex; align-items: stretch; }
+    #map { flex: 1 1 auto; height: calc(100vh - 118px); height: calc(100dvh - 118px); }
+    #panel { flex: 0 0 360px; height: calc(100vh - 118px); height: calc(100dvh - 118px); overflow-y: auto; }
+  }
   #panel h2 { font-size: 14px; margin: 14px 0 6px; border-bottom: 2px solid #0b5394; padding-bottom: 3px; }
   #panel h2:first-child { margin-top: 0; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  input[type="text"] { width: 110px; padding: 5px 7px; font-size: 14px; border: 1px solid #999; border-radius: 4px; }
-  button { padding: 6px 14px; font-size: 14px; border: 0; border-radius: 4px; background: #0b5394; color: #fff; cursor: pointer; }
+  input[type="text"] { width: 110px; padding: 5px 7px; font-size: 16px; border: 1px solid #999; border-radius: 4px; }
+  button { padding: 8px 14px; font-size: 14px; border: 0; border-radius: 4px; background: #0b5394; color: #fff; cursor: pointer; }
   button:disabled { background: #9db8d2; cursor: wait; }
   table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
   th, td { border: 1px solid #c9d4e0; padding: 5px 8px; text-align: left; }
@@ -36,8 +43,8 @@
 <body>
 <header>
   <h1>jma-geocoder-lite デモ</h1>
-  <span class="sub">気象庁 警報区分（市町村級）逆ジオコーダーの検証サイト — 地図をクリックすると、その地点のコードを返します</span>
-  <span class="sub"><a href="https://github.com/tada-ssd/jma-geocoder-lite">GitHub リポジトリ</a></span>
+  <div class="sub">気象庁 警報区分（市町村級）逆ジオコーダーの検証サイト — 地図をクリックすると、その地点のコードを返します</div>
+  <div class="sub"><a href="https://github.com/tada-ssd/jma-geocoder-lite">GitHub リポジトリ</a></div>
 </header>
 <main>
   <div id="map"></div>
@@ -77,6 +84,13 @@
     maxZoom: 18, attribution: '© OpenStreetMap contributors'
   }).addTo(map);
   const marker = L.marker([35.681, 139.767]).addTo(map);
+  // Mobile browsers resize the viewport as toolbars show/hide; keep the
+  // map's internal size in sync or taps land offset from the marker.
+  let rsTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rsTimer);
+    rsTimer = setTimeout(() => map.invalidateSize(), 150);
+  });
 
   const $ = id => document.getElementById(id);
   let ready = false;
