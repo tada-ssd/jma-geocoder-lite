@@ -1,0 +1,477 @@
+[
+ {
+  "slug": "forecast_national",
+  "name_jp": "全国・地方予報区",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaForecast_GIS.zip",
+  "zip_file": "20190125_AreaForecast_GIS.zip",
+  "zip_bytes": 492380745,
+  "zip_sha256": "a161cf0fc2767e4555e01dad1b4464d083ad0b9ad4ed3e4eb9210c339d9268ff",
+  "shp_bytes": 763382108,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 67,
+  "vertices": 47561390,
+  "parts_rings": 599071,
+  "fields": [
+   "code",
+   "name"
+  ],
+  "code_field": "code",
+  "dbf_records": 67,
+  "distinct_codes": 67,
+  "empty_code_records": 0,
+  "built_s": 22.5
+ },
+ {
+  "slug": "forecast_prefecture",
+  "name_jp": "府県予報区等",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaForecastLocalM_prefecture_GIS.zip",
+  "zip_file": "20190125_AreaForecastLocalM_prefecture_GIS.zip",
+  "zip_bytes": 99811014,
+  "zip_sha256": "f4e32e21a806120eac86c529ff9e5ed8130b13ac9e5988c2e8a4a8f4093ddce0",
+  "shp_bytes": 155822160,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 64,
+  "vertices": 9710052,
+  "parts_rings": 114475,
+  "fields": [
+   "code",
+   "name"
+  ],
+  "code_field": "code",
+  "dbf_records": 64,
+  "distinct_codes": 64,
+  "empty_code_records": 0,
+  "built_s": 5.4
+ },
+ {
+  "slug": "forecast_subdiv1",
+  "name_jp": "一次細分区域等",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaForecastLocalM_1saibun_GIS.zip",
+  "zip_file": "20190125_AreaForecastLocalM_1saibun_GIS.zip",
+  "zip_bytes": 105851810,
+  "zip_sha256": "1a085be077321738f301fe0e321f66539b5b2e7d6c9865b3cb263d19dd5c7939",
+  "shp_bytes": 164656308,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 143,
+  "vertices": 10261908,
+  "parts_rings": 114561,
+  "fields": [
+   "code",
+   "name"
+  ],
+  "code_field": "code",
+  "dbf_records": 143,
+  "distinct_codes": 142,
+  "empty_code_records": 1,
+  "built_s": 21.0
+ },
+ {
+  "slug": "city_grouped",
+  "name_jp": "市町村等をまとめた地域等",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20230517_AreaForecastLocalM_matome_GIS.zip",
+  "zip_file": "20230517_AreaForecastLocalM_matome_GIS.zip",
+  "zip_bytes": 120107451,
+  "zip_sha256": "0945e5feabe632413e280f5ca1b7c16cb2469f8671b2066039423f61ff354e06",
+  "shp_bytes": 180567432,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 384,
+  "vertices": 11255502,
+  "parts_rings": 114833,
+  "fields": [
+   "code",
+   "name"
+  ],
+  "code_field": "code",
+  "dbf_records": 384,
+  "distinct_codes": 375,
+  "empty_code_records": 9,
+  "built_s": 18.7
+ },
+ {
+  "slug": "city_weather",
+  "name_jp": "市町村等（気象警報等）",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20261202_AreaInformationCity_weather_GIS.zip",
+  "zip_file": "20261202_AreaInformationCity_weather_GIS.zip",
+  "zip_bytes": 153789539,
+  "zip_sha256": "519aae7da04077d07002fad12d5d89109b81fc67e72940495f9e9f2726878576",
+  "shp_bytes": 226432616,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 1821,
+  "vertices": 14116959,
+  "parts_rings": 116620,
+  "fields": [
+   "regioncode",
+   "regionname",
+   "name",
+   "namekana"
+  ],
+  "code_field": "regioncode",
+  "dbf_records": 1821,
+  "distinct_codes": 1805,
+  "empty_code_records": 16,
+  "built_s": 7.9
+ },
+ {
+  "slug": "city_river",
+  "name_jp": "市町村等（指定河川洪水予報）",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20241025_AreaInformationCity_river_GIS.zip",
+  "zip_file": "20241025_AreaInformationCity_river_GIS.zip",
+  "zip_bytes": 152166880,
+  "zip_sha256": "cea9d3ac5601ab2d430f41899dd60239545ae380f741f882f71ed878dc2e32a8",
+  "shp_bytes": 225375136,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 1757,
+  "vertices": 14051088,
+  "parts_rings": 116566,
+  "fields": [
+   "regioncode",
+   "regionname",
+   "name",
+   "namekana"
+  ],
+  "code_field": "regioncode",
+  "dbf_records": 1757,
+  "distinct_codes": 1741,
+  "empty_code_records": 16,
+  "built_s": 13.3
+ },
+ {
+  "slug": "city_quake",
+  "name_jp": "市町村等（地震津波関係）",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20241128_AreaInformationCity_quake_GIS.zip",
+  "zip_file": "20241128_AreaInformationCity_quake_GIS.zip",
+  "zip_bytes": 153820798,
+  "zip_sha256": "56188bee85d4865f9d6da16e3c535a94bb9c93d0729d490e0121015de804ac65",
+  "shp_bytes": 227802340,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 1910,
+  "vertices": 14202253,
+  "parts_rings": 116718,
+  "fields": [
+   "regioncode",
+   "regionname",
+   "name",
+   "namekana"
+  ],
+  "code_field": "regioncode",
+  "dbf_records": 1910,
+  "distinct_codes": 1894,
+  "empty_code_records": 16,
+  "built_s": 16.9
+ },
+ {
+  "slug": "city_volcano",
+  "name_jp": "市町村等（火山関係）",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20241226_AreaInformationCity_volcano_GIS.zip",
+  "zip_file": "20241226_AreaInformationCity_volcano_GIS.zip",
+  "zip_bytes": 152370886,
+  "zip_sha256": "3cd58fc7b0a5f1aebec04a1065f4a4f73633e05185f7660196f8a7cb6159ab5e",
+  "shp_bytes": 225678860,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 1758,
+  "vertices": 14070026,
+  "parts_rings": 116732,
+  "fields": [
+   "regioncode",
+   "regionname",
+   "name",
+   "namekana"
+  ],
+  "code_field": "regioncode",
+  "dbf_records": 1758,
+  "distinct_codes": 1745,
+  "empty_code_records": 13,
+  "built_s": 25.0
+ },
+ {
+  "slug": "marine",
+  "name_jp": "地方海上予報区",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaMarineAJ_GIS.zip",
+  "zip_file": "20190125_AreaMarineAJ_GIS.zip",
+  "zip_bytes": 107563396,
+  "zip_sha256": "1abc1e7314b940d7c518934a0117cc8b33f8a3f57534ed6ee0a419530bcf8e84",
+  "shp_bytes": 156898880,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   120.0,
+   20.0,
+   152.69,
+   50.53
+  ],
+  "records": 48,
+  "vertices": 9761295,
+  "parts_rings": 178891,
+  "fields": [
+   "code",
+   "name",
+   "namekana"
+  ],
+  "code_field": "code",
+  "dbf_records": 48,
+  "distinct_codes": 48,
+  "empty_code_records": 0,
+  "built_s": 46.1
+ },
+ {
+  "slug": "eew_region",
+  "name_jp": "緊急地震速報／地方予報区",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaForecastEEW_GIS.zip",
+  "zip_file": "20190125_AreaForecastEEW_GIS.zip",
+  "zip_bytes": 94549424,
+  "zip_sha256": "5dce1053efa055699761d8565c51a0d4565e58fadb9d7e7bd277db94a31ace2f",
+  "shp_bytes": 146518488,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 14,
+  "vertices": 9128750,
+  "parts_rings": 114415,
+  "fields": [
+   "code",
+   "name",
+   "namekana"
+  ],
+  "code_field": "code",
+  "dbf_records": 14,
+  "distinct_codes": 14,
+  "empty_code_records": 0,
+  "built_s": 40.2
+ },
+ {
+  "slug": "eew_prefecture",
+  "name_jp": "緊急地震速報／府県予報区",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaForecastLocalEEW_GIS.zip",
+  "zip_file": "20190125_AreaForecastLocalEEW_GIS.zip",
+  "zip_bytes": 98310013,
+  "zip_sha256": "1101f460cdb249f4a52910d15772ae1a29f92ab26ed3b593462ff3aaf3f74eeb",
+  "shp_bytes": 153988616,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 56,
+  "vertices": 9595484,
+  "parts_rings": 114465,
+  "fields": [
+   "code",
+   "name",
+   "namekana"
+  ],
+  "code_field": "code",
+  "dbf_records": 56,
+  "distinct_codes": 56,
+  "empty_code_records": 0,
+  "built_s": 41.4
+ },
+ {
+  "slug": "quake_prefecture",
+  "name_jp": "地震情報／都道府県等",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20190125_AreaInformationPrefectureEarthquake_GIS.zip",
+  "zip_file": "20190125_AreaInformationPrefectureEarthquake_GIS.zip",
+  "zip_bytes": 97394968,
+  "zip_sha256": "5f36a66e2a2bbdc2eb04d4c7be0dc9d710903040d4b721716a0b1368d80da235",
+  "shp_bytes": 152703556,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 47,
+  "vertices": 9515198,
+  "parts_rings": 114461,
+  "fields": [
+   "code",
+   "name"
+  ],
+  "code_field": "code",
+  "dbf_records": 47,
+  "distinct_codes": 47,
+  "empty_code_records": 0,
+  "built_s": 40.0
+ },
+ {
+  "slug": "quake_subdiv",
+  "name_jp": "地震情報／細分区域",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20240520_AreaForecastLocalE_GIS.zip",
+  "zip_file": "20240520_AreaForecastLocalE_GIS.zip",
+  "zip_bytes": 110642970,
+  "zip_sha256": "92f3c9a51fc0681970672e3e77cb81d9d7885822e55b6ca6aefcb4ea6d20705f",
+  "shp_bytes": 167430420,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 5,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 194,
+  "vertices": 10435115,
+  "parts_rings": 114598,
+  "fields": [
+   "code",
+   "name",
+   "namekana"
+  ],
+  "code_field": "code",
+  "dbf_records": 194,
+  "distinct_codes": 188,
+  "empty_code_records": 6,
+  "built_s": 45.7
+ },
+ {
+  "slug": "tsunami",
+  "name_jp": "津波予報区",
+  "source_url": "https://www.data.jma.go.jp/developer/gis/20240520_AreaTsunami_GIS.zip",
+  "zip_file": "20240520_AreaTsunami_GIS.zip",
+  "zip_bytes": 93554392,
+  "zip_sha256": "735e2ed36befa8d9511f01e6a0e503e01e7824b5125a71326f3f623d808a7eb9",
+  "shp_bytes": 143073940,
+  "extracted_exts": [
+   ".dbf",
+   ".shp",
+   ".shx"
+  ],
+  "shape_type": 3,
+  "bbox": [
+   122.93365,
+   20.42275,
+   153.98684,
+   45.55724
+  ],
+  "records": 70,
+  "vertices": 8913270,
+  "parts_rings": 114470,
+  "fields": [
+   "code",
+   "name",
+   "namekana"
+  ],
+  "code_field": "code",
+  "dbf_records": 70,
+  "distinct_codes": 67,
+  "empty_code_records": 0,
+  "built_s": 44.9
+ }
+]

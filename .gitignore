@@ -1,0 +1,11 @@
+# generated from data packs by tools/bin2header.py
+geo_data.h
+# build outputs
+out/
+build/
+*.elf
+*.map
+*.exe
+__pycache__/
+# local pipeline work area (downloaded shapefiles, intermediates)
+work/
