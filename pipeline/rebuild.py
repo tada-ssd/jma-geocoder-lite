@@ -37,6 +37,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parent
 UV = shutil.which("uv") or str(Path.home() / ".local" / "bin" / "uv")
+UA = {"User-Agent": "jma-geocoder-lite rebuild (manual JMA GIS check; no polling)"}
 GIS_PAGE = "https://www.data.jma.go.jp/developer/gis.html"
 CITY_KEYS = ("quake", "weather", "river", "volcano")
 
@@ -51,7 +52,8 @@ def run(cmd, **kw):
 def stage_refresh(args):
     manifest_path = HERE / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    html = urllib.request.urlopen(GIS_PAGE, timeout=60).read().decode("utf-8", "replace")
+    req = urllib.request.Request(GIS_PAGE, headers=UA)
+    html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
     found = {}
     for m in re.finditer(r"(\d{8})_AreaInformationCity_(quake|weather|river|volcano)_GIS\.zip", html):
         found[m.group(2)] = m.group(0)
@@ -67,7 +69,13 @@ def stage_refresh(args):
         print(f"{e['slug']}: new edition {found[key]}, downloading to verify...")
         tmp = Path(args.work) / "zips" / found[key]
         tmp.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(url, tmp)
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as fh:
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    break
+                fh.write(chunk)
         e["zip_file"] = found[key]
         e["source_url"] = url
         e["zip_bytes"] = tmp.stat().st_size

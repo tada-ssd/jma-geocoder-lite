@@ -28,6 +28,19 @@ DEFAULT_SLUGS = ["city_quake", "city_weather", "city_river", "city_volcano"]
 EXTS = {".shp", ".shx", ".dbf", ".prj"}
 
 
+UA = {"User-Agent": "jma-geocoder-lite (manual JMA GIS download; no polling)"}
+
+
+def download(url, dest):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as fh:
+        while True:
+            chunk = r.read(1 << 20)
+            if not chunk:
+                break
+            fh.write(chunk)
+
+
 def sha256_of(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -61,7 +74,7 @@ def main():
             print(f"{slug}: zip already present, sha256 OK")
         else:
             print(f"{slug}: downloading {e['zip_bytes'] / 1e6:.0f} MB from {e['source_url']}")
-            urllib.request.urlretrieve(e["source_url"], zpath)
+            download(e["source_url"], zpath)
             got = sha256_of(zpath)
             if got != e["zip_sha256"]:
                 print("=" * 60, file=sys.stderr)
