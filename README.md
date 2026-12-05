@@ -39,15 +39,15 @@ python3 pipeline/lookup_py.py 35.681 139.767
 | `data/` | GEO1 パック（標準版＝4カテゴリ／地震のみ版）。出所と条件は `data/README.md` |
 | `decoder/` | 移植可能なデコーダ `geo_impl.h` と名称表 `names4.h`。`host/` に PC 用シムと使用例 |
 | `pipeline/` | 取得（`fetch_data.py`）→構築（`build_arcs.py` 等）→パック（`pack_geocoder.py`）→検証（`verify_grid.py`） |
-| `firmware/` | ESP32-S3 用スケッチ2種：WiFi API 版（ESP が地図ページと `/lookup` を配信）と USB シリアル版 |
-| `tools/` | PC 用ツール：ローカル計算サーバ、シリアル版プロキシ、`bin2header.py` |
-| `docs/BENCH.md` | StampS3（ESP32-S3）実機ベンチ結果（平均 244 ms、warm 平均 131 ms） |
+| `tools/` | PC 用ツール：ローカル計算サーバ、`bin2header.py` |
 | `FORMAT.md` | GEO1 パック形式の仕様 |
 
-ファームウェアのビルドには、対象スケッチのフォルダへ `geo_data.h` を生成して置く必要があります:
+## ESP32 での利用
+
+ESP32-S3 向けの実装（WiFi API 版／USB シリアル版ファームウェア、実機ベンチ結果）は姉妹リポジトリ [esp32-jma-geocoder](https://github.com/tada-ssd/esp32-jma-geocoder) に分離しています。デコーダを組み込む場合は、対象フォルダへ `geo_data.h` を生成して配置してください:
 
 ```sh
-python3 tools/bin2header.py data/geocoder_v2.bin firmware/geo-api-esp/geo_data.h
+python3 tools/bin2header.py data/geocoder_v2.bin <対象フォルダ>/geo_data.h
 ```
 
 ## シェープファイルから再構築する
