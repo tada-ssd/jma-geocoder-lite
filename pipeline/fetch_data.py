@@ -12,7 +12,8 @@ Default: fetch the four municipality-level sets the packs are built from
 <repo>/work/geocoder-dataset/  (zips/ and shp/<slug>/).
 
 Source: Japan Meteorological Agency, https://www.data.jma.go.jp/developer/gis/
-Terms: Government Standard Terms of Use (v2.0) - attribution required.
+Terms: Public Data License v1.0 (PDL1.0) - attribution required.
+  https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
 Standard library only.
 """
 import argparse

@@ -2,12 +2,16 @@
 
 ## 気象庁データ
 
-`data/` のパックおよび `decoder/names4.h` の名称データは、気象庁が「気象データ高度利用ポータル」で公開する GIS シェープファイルを加工して作成したものです。
+`data/` のパックおよび `decoder/names4.h` の名称データは、気象庁ホームページで公開されている予報区等 GIS データを加工して作成したものです。
 
-- 出典：気象庁（Japan Meteorological Agency）
-- 取得元：https://www.data.jma.go.jp/developer/gis/ （個別のファイル名・版・SHA256 は `pipeline/manifest.json` と `data/README.md` に記載）
-- 本データは、元のシェープファイルを簡略化・再符号化する加工を行っています
-- 利用条件：気象庁ウェブサイトのコンテンツは「政府標準利用規約（第2.0版）」に準拠して提供されています。出典の記載と、編集・加工を行った場合はその旨の明記が必要です。詳細は気象庁の利用規約を確認してください：https://www.jma.go.jp/jma/kishou/info/coment.html
+- 出典：気象庁ホームページ（https://www.data.jma.go.jp/developer/gis.html）
+- 本パックは、上記の GIS データを加工して作成したものです（簡略化および再符号化を行っています）
+- 利用条件：公共データ利用規約（第1.0版）（PDL1.0）に従ってください
+  - 規約原文：https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+  - 気象庁ホームページの利用規約と出典記載例：https://www.jma.go.jp/jma/kishou/info/coment.html
+- 個別のファイル名・版・SHA256 は `pipeline/manifest.json` と `data/README.md` に記載しています
+
+なお、上記 GIS データは、国土地理院長の承認を得て、同院発行の数値地図25000（空間データ基盤）、数値地図（国土基本情報）、電子国土基本図（地図情報）を使用して気象庁が作成したものです（承認番号：平30情使 第401号、令2情使 第125号、令3情使 第90号、令3情使 第123号、令3情使 第648号、令4情使 第437号、令5情使 第71号、令6情使 第382号、令7情使 第395号）。
 
 シェープファイルそのものは本リポジトリに含まれません（`pipeline/fetch_data.py` で各自取得してください）。
 

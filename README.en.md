@@ -44,13 +44,13 @@ g++ -O2 -I decoder -I decoder/host decoder/host/example_check.cpp -o /tmp/check 
 ```
 g++ -O2 -I decoder -I decoder/host decoder/host/example_lookup.cpp -o /tmp/lookup -lz
 /tmp/lookup 35.681 139.767
-# quake   1310100 Chiyoda City
-# weather 1310100 Chiyoda City
-# river   1310100 Chiyoda City
-# volcano 1310100 Chiyoda City
+# quake   1310100 千代田区
+# weather 1310100 千代田区
+# river   1310100 千代田区
+# volcano 1310100 千代田区
 ```
 
-A pure-Python lookup (standard library only) is also available.
+Place names are printed in Japanese, as stored in the data. A pure-Python lookup (standard library only) is also available.
 
 ```
 python3 pipeline/lookup_py.py 35.681 139.767
@@ -112,7 +112,7 @@ We use SemVer for versioning. For the versions available, see the tags on this r
 
 The code is licensed under the MIT License - see the `LICENSE` file for details.
 
-The data (the packs in `data/` and the source data of the name tables) is provided under the Japan Meteorological Agency's terms of use (Government Standard Terms of Use v2.0) - see `NOTICE.md` for details.
+The data (the packs in `data/` and the source data of the name tables) is provided under the Japan Meteorological Agency's terms of use (Public Data License v1.0, PDL1.0) - see `NOTICE.md` for details.
 
 ## Acknowledgments
 
