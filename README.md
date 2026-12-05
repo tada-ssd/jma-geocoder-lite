@@ -2,46 +2,22 @@
 
 # jma-geocoder-lite
 
-気象庁が公開する防災情報 GIS シェープファイル（市町村級の地域区分）を軽量なバイナリパック（GEO1 形式）に変換し、緯度経度から地域コードを引く逆ジオコーダーです。4セット合計 905 MB のシェープファイルが 3.67 MB のパックになり、デコーダは単一ヘッダの C++ で、ESP32 等のマイコンから PC まで同じコードで動作します。
+気象庁の予報区等 GIS データ（市町村級）を、緯度経度から引ける 3.7 MB のバイナリパックに変換した逆ジオコーダーです。デコーダは単一ヘッダの C++ で、マイコンから PC まで同じコードが動作します。
 
-## 導入
+| 項目 | 内容 |
+|---|---|
+| 対象 | 地震・気象・洪水・火山の 4 カテゴリ、市町村級コード（地震 1,894／気象 1,805／洪水 1,741／火山 1,745） |
+| パック | GEO1 形式、3,665,495 bytes（元の shp 合計 905 MB の 0.40%）。仕様は [FORMAT.md](FORMAT.md) |
+| 精度 | 陸点の 98.91% が元データと完全一致、不一致は全て元境界から 250 m 以内（[ACCURACY.md](ACCURACY.md)） |
+| 検索時間 | ESP32-S3 実機で平均 244 ms、PC では 1 ms 以下 |
+| 元データ | 気象庁「予報区等 GIS データ」（公共データ利用規約（第 1.0 版））を加工 |
 
-開発とテストの目的で、ローカルマシン上でプロジェクトのコピーを作成して実行する手順を示します。
+## クイックスタート
 
-パック（`data/geocoder_v2.bin`）はリポジトリに含まれているため、試すだけならデータのダウンロードは不要です。
+パックは `data/` に同梱されているため、ダウンロードは不要です。
 
-### 前提条件
-
-- ホスト用デコーダのビルド：C++ コンパイラ（g++ 等）と zlib 開発ファイル
-- Python 参照実装とパイプライン：Python 3.11 以上。パイプラインの実行には uv（PEP 723 の依存解決に使用）
-- シェープファイルから再構築する場合：数 GB の空きメモリとディスク容量
-
-### インストール
-
-ホスト（PC）でデコーダをビルドし、検証ベクタを実行するまでの手順です。
-
-1. パックから C ヘッダを生成します。
-
-```
+```sh
 python3 tools/bin2header.py data/geocoder_v2.bin decoder/host/geo_data.h
-```
-
-2. 検証用プログラムをビルドします。
-
-```
-g++ -O2 -I decoder -I decoder/host decoder/host/example_check.cpp -o /tmp/check -lz
-```
-
-3. 実行します。パックに同梱された検証ベクタ 218 点について、参照デコーダとの一致数が表示されます。
-
-```
-/tmp/check
-# lookup: 202/218 correct, avg ... us, max ... us
-```
-
-4. 任意の座標を引く例です。
-
-```
 g++ -O2 -I decoder -I decoder/host decoder/host/example_lookup.cpp -o /tmp/lookup -lz
 /tmp/lookup 35.681 139.767
 # quake   1310100 千代田区
@@ -50,72 +26,59 @@ g++ -O2 -I decoder -I decoder/host decoder/host/example_lookup.cpp -o /tmp/looku
 # volcano 1310100 千代田区
 ```
 
-Python だけでも引けます（標準ライブラリのみ）。
+Python（標準ライブラリのみ）でも引けます。
 
-```
+```sh
 python3 pipeline/lookup_py.py 35.681 139.767
+# {"lat": 35.681, "lon": 139.767, "quake": "1310100", "weather": "1310100", ...}
 ```
 
-## テストの実行
+検証ベクタ（218 点）での確認は `decoder/host/example_check.cpp` を同じ手順でビルドして実行してください（参照デコーダと 202/218 一致）。
 
-### テストの詳細説明
+## 使い方（デコーダ API）
 
-- `decoder/host/example_check.cpp`：パック生成時に採取した検証ベクタ（218 点）でデコーダを検証します。202/218 は参照デコーダ（Python）との一致数で、残りは境界付近で隣の面に落ちる点です
-- 精度検証：元シェープファイルとの全国グリッド照合（0.005 度、陸点 1,524,875 点）で 98.91% が完全一致、不一致は全て元境界から 250 m 以内でした。方法と結果は `ACCURACY.md`、再現用スクリプトは `pipeline/verify_grid.py` と `pipeline/lookup_ref.py` です
-- GitHub Actions（`.github/workflows/ci.yml`）が push のたびに上記のビルドと検証を実行します
+`decoder/geo_impl.h` をインクルードし、パックから生成した `geo_data.h` を同じフォルダに置きます。座標は経度・緯度を 1e5 倍した整数です。
 
-### コーディングスタイルのテスト
+```cpp
+#include "geo_impl.h"
 
-標準ライブラリのみで書かれたツールは CI で `python3 -m py_compile` による構文チェックを行います。リンタの強制はありません。
+// 起動時に1回だけ：パックのヘッダからセクション位置を初期化する
+N_ARCS = rd32(B + 4);  N_FACES = rd32(B + 8);  N_AB = rd32(B + 12);
+AB_IDX_OFF = rd32(B + 16);  FACES_OFF = rd32(B + 20);  GRID_OFF = rd32(B + 24);
+// （辞書走査を含む完全な初期化は decoder/host/example_lookup.cpp の initGeo() を参照）
 
-## デプロイ方法
-
-### 自分のプロジェクトへの組み込み
-
-`decoder/geo_impl.h`（と名称が必要な場合は `decoder/names4.h`）をプロジェクトにコピーし、使用するパックから `tools/bin2header.py` で `geo_data.h` を生成して同じフォルダに置いてください。デコーダの依存は inflate（zlib / miniz 等）のみです。ESP32-S3 向けの完成した実装は姉妹リポジトリ [esp32-jma-geocoder](https://github.com/tada-ssd/esp32-jma-geocoder) にあります。
-
-### データの再構築（気象庁の版更新への追従）
-
-駆動スクリプト `pipeline/rebuild.py` が、取得→構築→マージ→パック→名称表→検証→配置を通します。
-
-```
-python3 pipeline/rebuild.py               # 現在の manifest の版で再構築
-python3 pipeline/rebuild.py --refresh     # 気象庁の新版を確認して取り込んでから再構築
+char out[4][16];
+int32_t px = (int32_t)(lon * 100000.0f), py = (int32_t)(lat * 100000.0f);
+if (lookupAll(px, py, out) >= 0) {
+  // out = {地震, 気象, 洪水, 火山} のコード文字列。該当なしは -1 を返す
+}
 ```
 
-生成のたびに `data/PROVENANCE.json`（元の版・SHA256・パック統計）が更新されます。
+名称が必要な場合は `decoder/names4.h` の表（コード→名称・正式名）を引いてください。依存は inflate（zlib / miniz 等）のみです。
 
-気象庁サーバーへのアクセスは、データ取得のための手動実行のときだけです。ポーリング、自動巡回、定期ダウンロードは行いません。取得した zip は SHA256 が一致する限り再ダウンロードせず、版の確認（`--refresh`）もページを 1 回読むだけです。アクセスの際は User-Agent でツール名を名乗ります。
+## データの再構築
 
-動作保証の範囲：精度の保証（`ACCURACY.md` の数値）が及ぶのは、`pipeline/manifest.json` と `data/PROVENANCE.json` に記録された検証済み版のシェープファイルだけです。記録と異なる shp（サイズ／レコード数／SHA256 のいずれかが不一致）を渡すと、取得・構築の各段階で警告を表示して停止します。意図した新版である場合のみ `--allow-unverified` を付けて続行してください（その場合も、検証を通して PROVENANCE が再生成されるまでは未検証扱いです）。
+気象庁が GIS データの版を更新したら、パイプラインで再構築できます。
 
-## ビルド方法
+```sh
+python3 pipeline/rebuild.py            # 取得→構築→マージ→パック→名称表→検証→配置
+python3 pipeline/rebuild.py --refresh  # 新版の確認と manifest 更新を先に行う
+```
 
-- Python 3.11+（パイプライン。依存は PEP 723 で宣言し uv で解決）
-- shapely / pyshp / pyproj（シェープファイルの処理と座標変換）
-- C++（デコーダ。zlib はホスト用、ESP32 では ROM の tinfl を使用）
-- Leaflet 1.9.4（`tools/` の地図ページ）
+構築は都道府県単位の並列処理で、数 GB のメモリと相応の時間を使います。生成記録は `data/PROVENANCE.json` に残ります。
 
-## コントリビュート
+保証の範囲は、manifest と PROVENANCE に記録された検証済み版だけです。異なる版の shp を渡すと警告して停止します（意図した新版のみ `--allow-unverified` で続行）。気象庁サーバーへのアクセスは手動実行時の取得だけで、ポーリングや自動巡回は行いません。
 
-プルリクエストのプロセスについては `CONTRIBUTING.md` を参照してください。
+## ドキュメント
 
-## バージョン管理
+- [FORMAT.md](FORMAT.md) - GEO1 パック形式の仕様
+- [ACCURACY.md](ACCURACY.md) - 精度検証の方法と結果、信頼範囲マップ
+- [data/README.md](data/README.md) - パックの出所と版
+- [NOTICE.md](NOTICE.md) - 出典・ライセンスの詳細
+- [CONTRIBUTING.md](CONTRIBUTING.md) - コントリビュートの手順
 
-バージョン管理には SemVer を使用します。利用可能なバージョンについては、このリポジトリのタグを参照してください。データパックの版は、元の気象庁データの版とともに `data/PROVENANCE.json` に記録されます。
-
-## 著者
-
-- **tada-ssd** - *初期作業*
+ESP32-S3 向けの実装は姉妹リポジトリ [esp32-jma-geocoder](https://github.com/tada-ssd/esp32-jma-geocoder) にあります。
 
 ## ライセンス
 
-コードは MIT ライセンスの下でライセンスされています。詳細は `LICENSE` ファイルを参照してください。
-
-データ（`data/` のパックと名称表の元データ）は気象庁の利用条件（公共データ利用規約（第 1.0 版））に従います。詳細は `NOTICE.md` を参照してください。
-
-## 謝辞
-
-- 気象庁 - 防災情報 GIS データの公開
-- 国土地理院 - 地理院タイル
-- Leaflet / miniz の各プロジェクト
+コードは MIT ライセンス（`LICENSE`）。データは公共データ利用規約（第 1.0 版）（PDL1.0）に従います。出典は気象庁ホームページ（https://www.data.jma.go.jp/developer/gis.html ）で、本パックは同データを加工して作成したものです。詳細は `NOTICE.md` を参照してください。
