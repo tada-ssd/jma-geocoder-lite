@@ -12,6 +12,8 @@ A reverse geocoder that packs the Japan Meteorological Agency (JMA) forecast-are
 | Lookup time | 244 ms average on an ESP32-S3, under 1 ms on a PC |
 | Source data | JMA forecast-area GIS data (Public Data License v1.0), processed |
 
+A browser demo (verification site) is also available: https://tada-ssd.github.io/jma-geocoder-lite/
+
 ## Quick start
 
 The pack is included in `data/`; no download is needed.
