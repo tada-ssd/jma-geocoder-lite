@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build deps
+        run: sudo apt-get update && sudo apt-get install -y g++ zlib1g-dev
+      - name: Python reference vs shipped pack
+        run: |
+          python3 pipeline/lookup_py.py 35.681 139.767
+          python3 pipeline/lookup_py.py 43.062 141.354
+      - name: Build host examples and run test vectors
+        run: |
+          python3 tools/bin2header.py data/geocoder_v2.bin decoder/host/geo_data.h
+          g++ -O2 -I decoder -I decoder/host decoder/host/example_check.cpp -o /tmp/check -lz
+          /tmp/check | tee /tmp/check.log
+          grep -q "202/218 correct" /tmp/check.log
+          g++ -O2 -I decoder -I decoder/host decoder/host/example_lookup.cpp -o /tmp/lookup -lz
+          /tmp/lookup 35.681 139.767 | grep -q "1310100"
+      - name: Syntax-check the stdlib tools
+        run: |
+          python3 -m py_compile pipeline/fetch_data.py pipeline/lookup_py.py \
+            pipeline/rebuild.py tools/bin2header.py

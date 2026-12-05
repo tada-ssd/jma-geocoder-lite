@@ -6,10 +6,18 @@
 river, volcano) from the four JMA shapefile DBFs. Missing names are
 filled from other categories (priority quake > river > weather >
 volcano)."""
+import argparse
 import shapefile
 from pathlib import Path
 HERE = Path(__file__).parent
-DS = HERE.parent / 'geocoder-dataset' / 'shp'
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--shp-dir', default=str(HERE.parent / 'work' / 'geocoder-dataset' / 'shp'),
+                 help='directory holding shp/<slug>/<slug>.shp (fetch_data.py output)')
+_ap.add_argument('--faces', default=str(HERE / 'arcs_merged' / 'faces.json'),
+                 help='faces.json from merge_arcs.py (for the cross-category fill table)')
+_ap.add_argument('--out', default=str(HERE.parent / 'decoder' / 'names4.h'))
+_args = _ap.parse_args()
+DS = Path(_args.shp_dir)
 CATS = [('quake', 'city_quake'), ('weather', 'city_weather'),
         ('river', 'city_river'), ('volcano', 'city_volcano')]
 raw = {}
@@ -43,7 +51,7 @@ fill = {}
 for cat, _ in CATS:
     import json
     pack_codes = set()
-    faces = json.loads((HERE.parent / 'geocoder-pack' / 'v2src' / 'faces.json').read_text())
+    faces = json.loads(Path(_args.faces).read_text())
     pack_codes = {f['codes'][cat] for f in faces if f['codes'][cat]}
     for code in pack_codes - set(raw[cat]):
         for p in PRIO:
@@ -55,5 +63,5 @@ for code in sorted(fill):
     out.append(f'  {{"{code}", "{esc(n)}", "{esc(rg)}"}},')
 out.append('};')
 out.append(f'static const int NAMES_FILL_N = {len(fill)};')
-(HERE / 'names4.h').write_text('\n'.join(out) + '\n', encoding='utf-8')
+Path(_args.out).write_text('\n'.join(out) + '\n', encoding='utf-8')
 print('names4.h written, fill entries:', len(fill))

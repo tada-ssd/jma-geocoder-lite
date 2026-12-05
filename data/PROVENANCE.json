@@ -1,0 +1,44 @@
+{
+ "generated_at": "2026-12-05",
+ "tolerance_m": 250.0,
+ "packs": {
+  "geocoder_v2.bin": {
+   "bytes": 3665495,
+   "md5": "4a3ed333fba1f192b4c9f14a5181ee2b",
+   "arcs": 200930,
+   "faces": 128755
+  },
+  "geocoder_quake.bin": {
+   "bytes": 3658769,
+   "md5": "0a6da471dd66538f1d7b7b5a313f4092",
+   "arcs": 200930,
+   "faces": 128755
+  }
+ },
+ "sources": [
+  {
+   "slug": "city_weather",
+   "zip_file": "20261202_AreaInformationCity_weather_GIS.zip",
+   "zip_sha256": "519aae7da04077d07002fad12d5d89109b81fc67e72940495f9e9f2726878576",
+   "source_url": "https://www.data.jma.go.jp/developer/gis/20261202_AreaInformationCity_weather_GIS.zip"
+  },
+  {
+   "slug": "city_river",
+   "zip_file": "20241025_AreaInformationCity_river_GIS.zip",
+   "zip_sha256": "cea9d3ac5601ab2d430f41899dd60239545ae380f741f882f71ed878dc2e32a8",
+   "source_url": "https://www.data.jma.go.jp/developer/gis/20241025_AreaInformationCity_river_GIS.zip"
+  },
+  {
+   "slug": "city_quake",
+   "zip_file": "20241128_AreaInformationCity_quake_GIS.zip",
+   "zip_sha256": "56188bee85d4865f9d6da16e3c535a94bb9c93d0729d490e0121015de804ac65",
+   "source_url": "https://www.data.jma.go.jp/developer/gis/20241128_AreaInformationCity_quake_GIS.zip"
+  },
+  {
+   "slug": "city_volcano",
+   "zip_file": "20241226_AreaInformationCity_volcano_GIS.zip",
+   "zip_sha256": "3cd58fc7b0a5f1aebec04a1065f4a4f73633e05185f7660196f8a7cb6159ab5e",
+   "source_url": "https://www.data.jma.go.jp/developer/gis/20241226_AreaInformationCity_volcano_GIS.zip"
+  }
+ ]
+}

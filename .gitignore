@@ -9,3 +9,9 @@ build/
 __pycache__/
 # local pipeline work area (downloaded shapefiles, intermediates)
 work/
+
+# pipeline build area
+pipeline/arcs_parts/
+pipeline/arcs_merged/
+pipeline/test_points.h
+pipeline/manifest.json.bak

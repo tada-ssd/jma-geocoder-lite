@@ -52,14 +52,18 @@ python3 tools/bin2header.py data/geocoder_v2.bin <対象フォルダ>/geo_data.h
 
 ## シェープファイルから再構築する
 
+駆動スクリプト `pipeline/rebuild.py` が、取得→構築→マージ→パック→名称表→検証→配置までを通します。
+
 ```sh
-cd pipeline
-python3 fetch_data.py            # 気象庁から4セット取得し SHA256 を検証（約610 MB）
-python3 run_parallel.py <dataset-dir> --prefs <都道府県コード列>   # 構築は重い処理です
-# 以後 merge_arcs.py → pack_geocoder.py の順。手順の詳細は pipeline/ 内各スクリプト冒頭の docstring を参照
+python3 pipeline/rebuild.py               # 現在の manifest の版で再構築
+python3 pipeline/rebuild.py --refresh     # 気象庁の新版を確認して取り込んでから再構築
 ```
 
-構築には数 GB のメモリと相応の時間を使います（都道府県単位に分割して並列実行する前提の構成です）。
+構築には数 GB のメモリと相応の時間を使います（都道府県単位に分割して並列実行する前提の構成です）。生成のたびに `data/PROVENANCE.json`（元の版・SHA256・パック統計）が更新されます。
+
+### 動作保証の範囲
+
+精度の保証（ACCURACY.md の数値）が及ぶのは、`pipeline/manifest.json` と `data/PROVENANCE.json` に記録された検証済み版のシェープファイルだけです。記録と異なる shp（サイズ／レコード数／SHA256 のいずれかが不一致）を渡すと、取得・構築の各段階で **WARNING（動作保証外）** を表示して停止します。意図した新版である場合のみ `--allow-unverified` を付けて続行してください（その場合も、検証を通して PROVENANCE が再生成されるまでは未検証扱いです）。
 
 ## データの出所と条件
 

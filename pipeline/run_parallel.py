@@ -19,13 +19,15 @@ from pathlib import Path
 HERE = Path(__file__).parent
 PREFS = [f"{i:02d}" for i in range(1, 48)]
 
-def run_one(ds, pref, tol, grid):
+def run_one(ds, pref, tol, grid, allow_unverified=False):
     out = HERE / "arcs_parts" / f"pref{pref}"
     if (out / "report.json").exists():
         return pref, "skip"
     cmd = ["uv", "run", str(HERE / "build_arcs.py"), str(ds),
            "--prefix", pref, "--tol-m", str(tol),
            "--grid-deg", str(grid), "--out", str(out)]
+    if allow_unverified:
+        cmd.append("--allow-unverified")
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         (out / "error.log").parent.mkdir(parents=True, exist_ok=True)
@@ -39,6 +41,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--tol-m", type=float, default=250.0)
     ap.add_argument("--grid-deg", type=float, default=0.05)
+    ap.add_argument("--allow-unverified", action="store_true")
     ap.add_argument("--prefs", default="",
                     help="comma list, default all 01..47")
     a = ap.parse_args()
@@ -48,7 +51,7 @@ def main():
     prefs = a.prefs.split(",") if a.prefs else PREFS
     done = 0
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        futs = {ex.submit(run_one, a.dataset, p, a.tol_m, a.grid_deg): p
+        futs = {ex.submit(run_one, a.dataset, p, a.tol_m, a.grid_deg, a.allow_unverified): p
                 for p in prefs}
         for f in as_completed(futs):
             pref, st = f.result()

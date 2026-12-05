@@ -60,6 +60,54 @@ INV = Transformer.from_crs(FWD.target_crs, "EPSG:6668", always_xy=True)
 Q = 10_000_000  # vertex key quantum (1e-7 deg)
 OUT_Q = 100_000  # stored coordinate quantum (1e-5 deg)
 
+def check_verified(ds, allow_unverified):
+    """Warn (and stop, unless allowed) when the dataset's shapefiles are
+    not the verified editions recorded in manifest.json. The guarantee
+    (accuracy figures in ACCURACY.md) covers only the recorded editions:
+    same file size and record count for each of the four city sets."""
+    mpath = HERE / "manifest.json"
+    if not mpath.exists():
+        print("WARNING: manifest.json が無いため shp の版を照合できません（動作保証外）")
+        if not allow_unverified:
+            print("中止します。続行するには --allow-unverified を付けてください。")
+            sys.exit(2)
+        return
+    manifest = {e["slug"]: e for e in json.loads(mpath.read_text(encoding="utf-8"))}
+    problems = []
+    for slug in SETS.values():
+        e = manifest.get(slug)
+        if e is None:
+            problems.append(f"{slug}: manifest.json に記録がありません")
+            continue
+        try:
+            base = shp_base(ds, slug)
+        except FileNotFoundError:
+            continue  # load_set will report the missing set properly
+        shp = Path(base + ".shp")
+        got_size = shp.stat().st_size
+        if got_size != e["shp_bytes"]:
+            problems.append(
+                f"{slug}: shp サイズが検証済み版と異なります "
+                f"(記録 {e['shp_bytes']} / 実際 {got_size})")
+            continue
+        n = len(shapefile.Reader(base, encoding="utf-8"))
+        if n != e["records"]:
+            problems.append(
+                f"{slug}: レコード数が検証済み版と異なります "
+                f"(記録 {e['records']} / 実際 {n})")
+    if problems:
+        print("=" * 60)
+        print("WARNING: 動作保証外の shp ファイルです")
+        for p in problems:
+            print("  -", p)
+        print("検証済み版（manifest.json 記載）と一致しないデータセットです。")
+        print("処理は可能ですが、精度・完全性は保証されません。")
+        print("=" * 60)
+        if not allow_unverified:
+            print("中止します。意図した版であれば --allow-unverified を付けて再実行してください。")
+            sys.exit(2)
+
+
 def load_set(ds, slug, prefix):
     r = shapefile.Reader(shp_base(ds, slug), encoding="utf-8")
     cf = [f[0] for f in r.fields[1:]].index("regioncode")
@@ -268,8 +316,11 @@ def main():
     ap.add_argument("--grid-deg", type=float, default=0.05)
     ap.add_argument("--prefix", default="")
     ap.add_argument("--out", default=str(Path(__file__).parent / "arcs_out"))
+    ap.add_argument("--allow-unverified", action="store_true",
+                    help="proceed even if the shapefiles differ from the verified editions in manifest.json")
     a = ap.parse_args()
     ds = Path(a.dataset)
+    check_verified(ds, a.allow_unverified)
     outdir = Path(a.out)
     outdir.mkdir(parents=True, exist_ok=True)
     sets = {n: load_set(ds, s, a.prefix) for n, s in SETS.items()}
